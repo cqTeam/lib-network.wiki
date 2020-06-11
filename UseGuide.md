@@ -3,6 +3,9 @@
 * Init in your Application 
 
 ```
+class App : Application() {
+    override fun onCreate() {
+        super.onCreate()
         //按照需求进行添加
         val config = NetWorkConfig.Builder(this)
             .isDebug(true)// 是否是调试，如果调试又没有添加logger则内部会自动打印Log到控制台
@@ -29,7 +32,7 @@
             config,
             "http://www.***.com/" // 服务器IP
         )
-        //初始化时候添加一个IP
+        //初始化时候添加一个IP，默认不是debug，所以不会打印信息到控制台
         NetWorkManager.init(
             this,
             "http://www.***.com/" // 服务器IP
@@ -37,4 +40,6 @@
         //初始化添加一个Context,使用前必须要添加一个baseApi
         NetWorkManager.init(this)
         NetWorkManager.putBaseApi("http://www.***.com/")
+    }
+}  
 ```
